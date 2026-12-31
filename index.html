@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#07080a" />
+    <meta
+      name="description"
+      content="Read your script next to the camera lens while recording video of yourself."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Teleprompter</title>
+    <script type="module" crossorigin src="./assets/index-BNOqAwRS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CKphAFbT.css">
+  </head>
+  <body>
+    <div id="app">
+      <main class="stage" id="stage">
+        <video
+          id="preview"
+          class="preview"
+          playsinline
+          webkit-playsinline
+          muted
+          autoplay
+        ></video>
+        <canvas id="recorder-canvas" class="recorder-canvas" aria-hidden="true"></canvas>
+
+        <section class="prompter" id="prompter" aria-live="off">
+          <div class="prompter-backdrop" id="prompter-backdrop"></div>
+          <div class="prompter-viewport" id="prompter-viewport">
+            <div class="prompter-scroll" id="prompter-scroll">
+              <div class="prompter-text" id="prompter-text"></div>
+            </div>
+          </div>
+          <div class="eyeline-band" aria-hidden="true"></div>
+          <div class="eyeline" aria-hidden="true"></div>
+        </section>
+
+        <header class="topbar">
+          <div class="brand" id="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Teleprompter</span>
+          </div>
+          <div class="rec-badge" id="rec-badge" hidden>
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span>REC</span>
+            <span id="rec-timer">00:00</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="camera-chip" id="camera-chip">Front camera</span>
+            <button
+              class="icon-btn flip-btn"
+              id="flip-btn"
+              type="button"
+              aria-label="Flip camera"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M7 7h7.2L12 4.8 13.4 3.4 18.6 8.6 13.4 13.8 12 12.4 14.2 10H7a3 3 0 0 0-3 3v1H2v-1a5 5 0 0 1 5-5Zm10 10H9.8L12 19.2 10.6 20.6 5.4 15.4 10.6 10.2 12 11.6 9.8 14H17a3 3 0 0 0 3-3v-1h2v1a5 5 0 0 1-5 5Z"
+                />
+              </svg>
+              <span>Flip</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="countdown" id="countdown" hidden>
+          <span id="countdown-value">3</span>
+        </div>
+
+        <div class="toast" id="toast" hidden role="status"></div>
+
+        <div class="gate" id="gate">
+          <div class="gate-card">
+            <p class="eyebrow">Studio ready</p>
+            <h1>Read while you record</h1>
+            <p class="lede">
+              Keep your eyes on the scrolling script at the top of the screen,
+              right under the camera lens. Your takes stay on this device.
+            </p>
+            <button class="primary-btn" id="enable-btn" type="button">
+              Enable camera and microphone
+            </button>
+            <div class="permission-help" id="permission-help" hidden>
+              <h2>Camera or microphone is blocked</h2>
+              <p id="permission-message"></p>
+              <ol>
+                <li>Open this site’s browser settings or the lock icon in the address bar.</li>
+                <li>Allow Camera and Microphone.</li>
+                <li>On iPhone, also check Settings → Safari → Camera and Microphone.</li>
+                <li>Reload the page, then tap Enable camera and microphone again.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <section class="dock" id="dock">
+          <button
+            class="dock-handle"
+            id="dock-handle"
+            type="button"
+            aria-expanded="true"
+            aria-controls="dock-panel"
+          >
+            <span></span>
+            <span class="sr-only">Toggle controls</span>
+          </button>
+
+          <div class="transport">
+            <button class="ghost-btn" id="reset-btn" type="button">Reset</button>
+            <button class="ghost-btn" id="pause-btn" type="button">Pause</button>
+            <button class="rehearse-btn" id="rehearse-btn" type="button">
+              Rehearse
+            </button>
+            <button class="record-btn" id="record-btn" type="button">
+              Record &amp; Scroll
+            </button>
+            <button class="stop-btn" id="stop-btn" type="button" hidden>
+              Stop
+            </button>
+          </div>
+
+          <div class="dock-panel" id="dock-panel">
+            <div class="sliders">
+              <label>
+                <span>Speed <strong id="speed-value">40</strong></span>
+                <input id="speed-slider" type="range" min="12" max="120" step="1" value="40" />
+              </label>
+              <label>
+                <span>Font <strong id="font-value">34</strong></span>
+                <input id="font-slider" type="range" min="20" max="72" step="1" value="34" />
+              </label>
+              <label>
+                <span>Text width <strong id="width-value">78%</strong></span>
+                <input id="width-slider" type="range" min="48" max="96" step="1" value="78" />
+              </label>
+              <label>
+                <span>Backdrop <strong id="opacity-value">62%</strong></span>
+                <input id="opacity-slider" type="range" min="20" max="88" step="1" value="62" />
+              </label>
+            </div>
+
+            <div class="toggles">
+              <label class="toggle">
+                <input id="countdown-toggle" type="checkbox" checked />
+                <span>3-2-1 countdown</span>
+              </label>
+              <label class="toggle">
+                <input id="mirror-text-toggle" type="checkbox" />
+                <span>Mirror text</span>
+              </label>
+              <label class="toggle" id="mirror-preview-wrap">
+                <input id="mirror-preview-toggle" type="checkbox" checked />
+                <span>Mirror preview</span>
+              </label>
+            </div>
+
+            <div class="dock-meta">
+              <p id="read-estimate">About 0:20 at this speed</p>
+              <button class="ghost-btn" id="script-btn" type="button">Scripts</button>
+            </div>
+            <p class="hint">
+              Tap the picture or press Space to pause. Up / Down change speed. R resets.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <aside class="drawer" id="script-drawer" hidden>
+        <div class="drawer-sheet" role="dialog" aria-labelledby="script-title" aria-modal="true">
+          <header class="drawer-head">
+            <div>
+              <p class="eyebrow">Script manager</p>
+              <h2 id="script-title">Your scripts</h2>
+            </div>
+            <button class="icon-btn" id="close-scripts-btn" type="button" aria-label="Close scripts">
+              Close
+            </button>
+          </header>
+
+          <div class="script-toolbar">
+            <button class="ghost-btn" id="new-script-btn" type="button">New</button>
+            <button class="ghost-btn" id="save-script-btn" type="button">Save</button>
+            <button class="ghost-btn" id="rename-script-btn" type="button">Rename</button>
+            <button class="ghost-btn danger" id="delete-script-btn" type="button">Delete</button>
+          </div>
+
+          <div class="script-list" id="script-list"></div>
+
+          <label class="editor-label" for="script-editor">Current script</label>
+          <textarea
+            id="script-editor"
+            spellcheck="true"
+            placeholder="Paste or write your script in any language…"
+          ></textarea>
+          <p class="editor-meta" id="editor-meta">0 words · about 0:00</p>
+        </div>
+      </aside>
+
+      <div class="modal" id="review-modal" hidden>
+        <div class="modal-card" role="dialog" aria-labelledby="review-title" aria-modal="true">
+          <p class="eyebrow">Take ready</p>
+          <h2 id="review-title">Review recording</h2>
+          <video id="review-video" class="review-video" playsinline webkit-playsinline controls></video>
+          <div class="modal-actions">
+            <a class="primary-btn" id="download-btn" download>Download</a>
+            <button class="ghost-btn" id="discard-btn" type="button">Discard &amp; retake</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="rename-modal" hidden>
+        <form class="modal-card compact" id="rename-form">
+          <h2>Rename script</h2>
+          <input id="rename-input" type="text" maxlength="80" required />
+          <div class="modal-actions">
+            <button class="primary-btn" type="submit">Save name</button>
+            <button class="ghost-btn" id="rename-cancel-btn" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
