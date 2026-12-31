@@ -21,8 +21,8 @@
       rel="stylesheet"
     />
     <title>Teleprompter</title>
-    <script type="module" crossorigin src="./assets/index-BNOqAwRS.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CKphAFbT.css">
+    <script type="module" crossorigin src="./assets/index-DODRknbN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CIO4I8wv.css">
   </head>
   <body>
     <div id="app">
@@ -59,6 +59,8 @@
             <span id="rec-timer">00:00</span>
           </div>
           <div class="topbar-actions">
+            <button class="topbar-help-btn" id="help-btn" type="button" aria-label="Quick guide">?</button>
+            <button class="topbar-script-btn" id="topbar-script-btn" type="button">Scripts</button>
             <span class="camera-chip" id="camera-chip">Front camera</span>
             <button
               class="icon-btn flip-btn"
@@ -135,8 +137,8 @@
           <div class="dock-panel" id="dock-panel">
             <div class="sliders">
               <label>
-                <span>Speed <strong id="speed-value">40</strong></span>
-                <input id="speed-slider" type="range" min="12" max="120" step="1" value="40" />
+                <span>Speed <strong id="speed-value">24</strong></span>
+                <input id="speed-slider" type="range" min="6" max="120" step="1" value="24" />
               </label>
               <label>
                 <span>Font <strong id="font-value">34</strong></span>
@@ -154,8 +156,13 @@
 
             <div class="toggles">
               <label class="toggle">
-                <input id="countdown-toggle" type="checkbox" checked />
-                <span>3-2-1 countdown</span>
+                <span>Countdown</span>
+                <select id="countdown-select" class="countdown-select" aria-label="Countdown length">
+                  <option value="0">Off</option>
+                  <option value="1">1s</option>
+                  <option value="2" selected>2s</option>
+                  <option value="3">3s</option>
+                </select>
               </label>
               <label class="toggle">
                 <input id="mirror-text-toggle" type="checkbox" />
@@ -177,6 +184,32 @@
           </div>
         </section>
       </main>
+
+
+      <div class="modal" id="help-modal" hidden>
+        <div class="modal-card help-card" role="dialog" aria-labelledby="help-title" aria-modal="true">
+          <p class="eyebrow">Quick guide</p>
+          <h2 id="help-title">Start in 3 steps</h2>
+          <ol class="help-steps">
+            <li>
+              <strong>Paste your script</strong>
+              <span>Tap <em>Scripts</em> at the top, choose <em>New</em>, paste text in any language (English, Kyrgyz, Russian, etc.), and tap <em>Save</em>.</span>
+            </li>
+            <li>
+              <strong>Tune your pace</strong>
+              <span>Adjust <em>Speed</em>, <em>Font</em>, and <em>Countdown</em> (Off / 1s / 2s / 3s) below. Use <em>Rehearse</em> to test scrolling before recording.</span>
+            </li>
+            <li>
+              <strong>Record &amp; flip live</strong>
+              <span>Tap <em>Record &amp; Scroll</em>, read near the gold line, and tap <em>Flip</em> anytime to switch front &harr; back camera in one continuous video. Tap the picture to pause.</span>
+            </li>
+          </ol>
+          <div class="modal-actions help-actions">
+            <button class="ghost-btn" id="help-close-btn" type="button">Got it</button>
+            <button class="primary-btn" id="help-scripts-btn" type="button">Open Scripts</button>
+          </div>
+        </div>
+      </div>
 
       <aside class="drawer" id="script-drawer" hidden>
         <div class="drawer-sheet" role="dialog" aria-labelledby="script-title" aria-modal="true">
