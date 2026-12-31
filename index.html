@@ -21,8 +21,8 @@
       rel="stylesheet"
     />
     <title>Teleprompter</title>
-    <script type="module" crossorigin src="./assets/index-DODRknbN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CIO4I8wv.css">
+    <script type="module" crossorigin src="./assets/index-Dehk3rGU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B1f6KLQT.css">
   </head>
   <body>
     <div id="app">
@@ -130,7 +130,7 @@
               Record &amp; Scroll
             </button>
             <button class="stop-btn" id="stop-btn" type="button" hidden>
-              Stop
+              Stop &amp; Save
             </button>
           </div>
 
@@ -247,8 +247,9 @@
           <p class="eyebrow">Take ready</p>
           <h2 id="review-title">Review recording</h2>
           <video id="review-video" class="review-video" playsinline webkit-playsinline controls></video>
-          <div class="modal-actions">
-            <a class="primary-btn" id="download-btn" download>Download</a>
+          <div class="modal-actions review-actions">
+            <button class="primary-btn" id="share-btn" type="button" hidden>Save / Share</button>
+            <a class="primary-btn" id="download-btn" download>Download video</a>
             <button class="ghost-btn" id="discard-btn" type="button">Discard &amp; retake</button>
           </div>
         </div>
